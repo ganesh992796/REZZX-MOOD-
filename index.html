@@ -1,13 +1,121 @@
-REZZX-MOOD- 👑
-Owner Dashboard
-Panel Status: Demo
 
-Access Key Generator
-Generate Key
-Your Key Here
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REZZX-MOOD Owner Panel</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{
+ text-align:center;color:#ff3030;
+ font-size:27px;font-weight:bold;
+ padding:20px 0;
+}
+.card{
+ background:#171717;border:1px solid #383838;
+ border-radius:14px;padding:20px;margin:16px 0;
+}
+h2{font-size:19px;color:#ff3939}
+button{
+ background:#e32636;color:white;border:0;
+ padding:13px;border-radius:8px;
+ font-weight:bold;width:100%;margin-top:12px;
+}
+input{
+ width:100%;padding:13px;margin:9px 0;
+ border-radius:8px;border:1px solid #555;
+ background:#242424;color:white;
+}
+.key{
+ background:#252525;padding:13px;
+ border-radius:8px;overflow-wrap:anywhere;
+ margin-top:10px;
+}
+.item{
+ background:#222;padding:12px;
+ margin-top:10px;border-radius:8px;
+}
+.small{font-size:12px;color:#aaa}
+</style>
+</head>
+<body>
 
-Copy Key
-Key Management
+<header>👑 REZZX-MOOD</header>
 
- 
-Expiry date selection (Demo)
+<div class="card">
+<h2>👑 Owner Dashboard</h2>
+<p>Panel Status: <span style="color:#35e879">ONLINE</span></p>
+<p class="small">Welcome to your demo owner panel</p>
+</div>
+
+<div class="card">
+<h2>🔑 Access Key Generator</h2>
+<label>Expiry Date</label>
+<input type="date" id="expiry">
+<button onclick="generateKey()">Generate Key</button>
+<div class="key" id="result">Your Key Here</div>
+<button onclick="copyKey()">Copy Key</button>
+</div>
+
+<div class="card">
+<h2>🗝️ Key Management</h2>
+<div id="keys">No keys generated yet.</div>
+</div>
+
+<script>
+let savedKeys=[];
+
+function generateKey(){
+ const date=document.getElementById("expiry").value;
+ if(!date){
+  alert("Please select expiry date");
+  return;
+ }
+ const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+ let key="REZZX-";
+ for(let i=0;i<16;i++){
+  key+=chars[Math.floor(Math.random()*chars.length)];
+  if(i===7)key+="-";
+ }
+ document.getElementById("result").innerText=key;
+ savedKeys.push({key:key,date:date});
+ showKeys();
+}
+
+function copyKey(){
+ const key=document.getElementById("result").innerText;
+ if(key==="Your Key Here"){
+  alert("Generate a key first");
+  return;
+ }
+ navigator.clipboard.writeText(key)
+ .then(()=>alert("Key Copied!"))
+ .catch(()=>alert("Copy not supported"));
+}
+
+function showKeys(){
+ const box=document.getElementById("keys");
+ box.innerHTML="";
+ savedKeys.forEach((item,index)=>{
+  box.innerHTML+=`
+   <div class="item">
+   <b>${item.key}</b>
+   <p class="small">Expiry: ${item.date}</p>
+   <button onclick="deleteKey(${index})">Delete Key</button>
+   </div>`;
+ });
+}
+
+function deleteKey(index){
+ savedKeys.splice(index,1);
+ showKeys();
+}
+</script>
+</body>
+</html>
+
