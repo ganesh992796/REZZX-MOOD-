@@ -1,101 +1,50 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REZZX-MOOD Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REZZX-MOOD Admin</title>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#090d1b;
-  color:white;
-  padding:20px;
-}
-.container{
-  max-width:500px;
-  margin:40px auto;
-  background:#151c30;
-  padding:25px;
-  border-radius:15px;
-  text-align:center;
-}
-h1{color:#00e5ff}
-input{
-  width:100%;
-  padding:14px;
-  margin:12px 0;
-  border:0;
-  border-radius:8px;
-  background:#27324b;
-  color:white;
-}
-button{
-  width:100%;
-  padding:14px;
-  margin:8px 0;
-  border:0;
-  border-radius:8px;
-  background:#00c8ff;
-  color:#06101d;
-  font-weight:bold;
-  font-size:16px;
-}
-.key{
-  background:#27324b;
-  padding:15px;
-  border-radius:8px;
-  overflow-wrap:anywhere;
-  margin:15px 0;
-}
+body{background:#101020;color:white;font-family:Arial;text-align:center;padding:30px}
+.box{background:#20203a;padding:25px;border-radius:15px;max-width:350px;margin:50px auto}
+input{padding:12px;width:90%;margin:10px 0;border-radius:8px;border:0}
+button{padding:12px 20px;background:#00d5ff;border:0;border-radius:8px;font-weight:bold}
 </style>
 </head>
 <body>
-
-<div class="container">
+<div class="box">
 <h1>REZZX-MOOD</h1>
-<h2>OWNER ADMIN PANEL</h2>
-
-<p>Welcome Owner</p>
-
-<button onclick="makeKey()">GENERATE NEW KEY</button>
-
-<div class="key" id="key">
-Your Key Will Appear Here
+<h2>ADMIN LOGIN</h2>
+<input type="password" id="pass" placeholder="Enter Password">
+<br>
+<button onclick="login()">LOGIN</button>
+<p id="msg"></p>
+<div id="dashboard" hidden>
+<h2>ADMIN DASHBOARD</h2>
+<button onclick="generateKey()">Generate Key</button>
+<p id="key"></p>
 </div>
-
-<button onclick="copyKey()">COPY KEY</button>
-
-<h3>OWNER DASHBOARD</h3>
-<p>Admin Status: Active</p>
-<p>User Management: Coming Soon</p>
-
 </div>
-
 <script>
-function makeKey(){
- const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
- let key="REZZX-MOOD-";
- for(let i=0;i<4;i++){
-  let part="";
-  for(let j=0;j<4;j++){
-   part+=chars[Math.floor(Math.random()*chars.length)];
-  }
-  key+=part;
-  if(i<3) key+="-";
- }
- document.getElementById("key").innerText=key;
+function login(){
+if(document.getElementById("pass").value==="Rezzx@2026#Admin"){
+document.getElementById("msg").innerText="Login Successful";
+document.getElementById("dashboard").hidden=false;
+}else{
+document.getElementById("msg").innerText="Wrong Password";
 }
-
-function copyKey(){
- const key=document.getElementById("key").innerText;
- if(key==="Your Key Will Appear Here") return;
- navigator.clipboard.writeText(key);
- alert("Key Copied!");
+}
+function generateKey(){
+const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+let key="REZZX-";
+for(let j=0;j<4;j++){
+let part="";
+for(let i=0;i<4;i++)part+=chars[Math.floor(Math.random()*chars.length)];
+key+=part+(j<3?"-":"");
+}
+document.getElementById("key").innerText=key;
 }
 </script>
-
 </body>
 </html>
