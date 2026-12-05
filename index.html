@@ -1,49 +1,115 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>REZZX-MOOD Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REZZX-MOOD HEADSHOT PANEL</title>
 <style>
-body{background:#101020;color:white;font-family:Arial;text-align:center;padding:30px}
-.box{background:#20203a;padding:25px;border-radius:15px;max-width:350px;margin:50px auto}
-input{padding:12px;width:90%;margin:10px 0;border-radius:8px;border:0}
-button{padding:12px 20px;background:#00d5ff;border:0;border-radius:8px;font-weight:bold}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{
+ max-width:430px;margin:25px auto;
+ background:#171717;border:1px solid #e60000;
+ border-radius:18px;padding:22px;
+ box-shadow:0 0 20px #700000;
+}
+h1{color:#ff2020;text-align:center}
+h3{color:#ff3030}
+input{
+ width:100%;padding:13px;margin:8px 0;
+ border-radius:8px;border:1px solid #ff2020;
+ background:#222;color:white;
+}
+button{
+ width:100%;padding:13px;margin:8px 0;
+ background:#d90000;color:white;
+ border:0;border-radius:8px;
+ font-weight:bold;font-size:15px;
+}
+.setting{
+ background:#252525;padding:12px;
+ margin:10px 0;border-radius:9px;
+}
+input[type=range]{accent-color:red}
+small{color:#aaa}
 </style>
 </head>
 <body>
-<div class="box">
+<div class="container">
 <h1>REZZX-MOOD</h1>
-<h2>ADMIN LOGIN</h2>
-<input type="password" id="pass" placeholder="Enter Password">
-<br>
+<p style="text-align:center;color:red">
+🔥 HEADSHOT SETTINGS PANEL 🔥
+</p>
+
+<div id="login">
+<h3>PLAYER LOGIN</h3>
+<input id="player" placeholder="Enter Player Name">
 <button onclick="login()">LOGIN</button>
+</div>
+
+<div id="panel" hidden>
+<h3>PLAYER SETTINGS</h3>
+
+<div class="setting">
+<label>General Sensitivity: <b id="v1">95</b></label>
+<input type="range" min="0" max="200" value="95"
+oninput="v1.innerText=this.value">
+</div>
+
+<div class="setting">
+<label>Red Dot: <b id="v2">90</b></label>
+<input type="range" min="0" max="200" value="90"
+oninput="v2.innerText=this.value">
+</div>
+
+<div class="setting">
+<label>2X Scope: <b id="v3">85</b></label>
+<input type="range" min="0" max="200" value="85"
+oninput="v3.innerText=this.value">
+</div>
+
+<div class="setting">
+<label>4X Scope: <b id="v4">80</b></label>
+<input type="range" min="0" max="200" value="80"
+oninput="v4.innerText=this.value">
+</div>
+
+<div class="setting">
+<label>DPI: <b id="v5">420</b></label>
+<input type="range" min="300" max="600" value="420"
+oninput="v5.innerText=this.value">
+</div>
+
+<div class="setting">
+<h3>HEADSHOT TIPS</h3>
+<small>Practice drag shots, keep your crosshair near the head,
+and adjust sensitivity to your device.</small>
+</div>
+
+<button onclick="saveSettings()">SAVE SETTINGS</button>
+<button onclick="logout()">LOGOUT</button>
 <p id="msg"></p>
-<div id="dashboard" hidden>
-<h2>ADMIN DASHBOARD</h2>
-<button onclick="generateKey()">Generate Key</button>
-<p id="key"></p>
 </div>
 </div>
+
 <script>
 function login(){
-if(document.getElementById("pass").value==="Rezzx@2026#Admin"){
-document.getElementById("msg").innerText="Login Successful";
-document.getElementById("dashboard").hidden=false;
-}else{
-document.getElementById("msg").innerText="Wrong Password";
+let name=document.getElementById("player").value.trim();
+if(!name){alert("Enter Player Name");return;}
+document.getElementById("login").hidden=true;
+document.getElementById("panel").hidden=false;
 }
+function saveSettings(){
+document.getElementById("msg").innerText=
+"Settings saved for this session!";
 }
-function generateKey(){
-const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-let key="REZZX-";
-for(let j=0;j<4;j++){
-let part="";
-for(let i=0;i<4;i++)part+=chars[Math.floor(Math.random()*chars.length)];
-key+=part+(j<3?"-":"");
-}
-document.getElementById("key").innerText=key;
+function logout(){
+document.getElementById("panel").hidden=true;
+document.getElementById("login").hidden=false;
 }
 </script>
 </body>
